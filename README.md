@@ -4,7 +4,9 @@
 
 [English](README.en.md)
 
-![Codex API配置应用图标](docs/assets/codex-api-config-icon.png)
+<p align="center">
+  <img src="docs/assets/codex-api-config-screenshot.png" alt="Codex API配置应用界面" width="420">
+</p>
 
 ## 功能
 
@@ -132,7 +134,7 @@ Codex API配置只写入本地配置，不会探测端点、判断 Token 有效�
 Sources/CodexConfigSwitcher/   SwiftUI 菜单栏应用和本地 TOML 编辑逻辑
 Tests/CodexConfigSwitcherTests/ 配置编辑与配置档迁移测试
 Tools/MakeIcon.swift           本地绘制应用图标
-docs/assets/                   README 图标预览
+docs/assets/                   README 界面截图和图标资源
 .github/workflows/             Intel 构建与测试工作流
 build-app.sh                   构建、签名并打包 Intel 应用
 ```

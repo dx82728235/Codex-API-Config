@@ -4,7 +4,9 @@
 
 [简体中文](README.md)
 
-![Codex API配置 app icon](docs/assets/codex-api-config-icon.png)
+<p align="center">
+  <img src="docs/assets/codex-api-config-screenshot.png" alt="Codex API配置 app interface" width="420">
+</p>
 
 ## Features
 
@@ -132,7 +134,7 @@ The default build uses an ad-hoc local signature. This is useful for local inspe
 Sources/CodexConfigSwitcher/    SwiftUI menu bar app and local TOML editor
 Tests/CodexConfigSwitcherTests/ Profile migration and config editor tests
 Tools/MakeIcon.swift            Local app icon generator
-docs/assets/                    README icon preview
+docs/assets/                    README screenshots and icon assets
 .github/workflows/              Intel build and test workflow
 build-app.sh                    Build, sign, and package the Intel app
 ```
