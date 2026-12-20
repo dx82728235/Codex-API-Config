@@ -40,6 +40,30 @@ experimental_bearer_token = "other-token"
         XCTAssertEqual(try ConfigEditor(configURL: config).activeProviderID(), "OpenAI")
     }
 
+    func testSuccessfulSwitchKeepsOnlyTheLatestBackup() throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let config = directory.appendingPathComponent("config.toml")
+        let original = #"""
+model_provider = "OpenAI"
+[model_providers.OpenAI]
+base_url = "https://old.example/v1"
+model_catalog_url = "https://old.example/v1/models"
+experimental_bearer_token = "old"
+"""#
+        try Data(original.utf8).write(to: config)
+
+        for index in 0..<2 {
+            let baseURL = "https://endpoint-\(index).example/v1"
+            try ConfigEditor(configURL: config).activate(EndpointProfile(name: "profile", baseURL: baseURL, bearerTokens: ["token"]))
+        }
+
+        let backups = try FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)
+            .filter { $0.lastPathComponent.hasPrefix("config.toml.backup-") }
+        XCTAssertEqual(backups.count, 1)
+    }
+
     func testDuplicateTargetFieldFailsWithoutChangingConfig() throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)

@@ -15,7 +15,7 @@
 - Derive `model_catalog_url` from `base_url` by removing trailing slashes and appending `/models`.
 - Edit the `config.toml` path or choose a file with the file picker.
 - Update only `base_url`, `model_catalog_url`, and `experimental_bearer_token` for the active provider.
-- Create a backup before writing, verify the update, replace the file atomically, and preserve its permissions.
+- Create a backup before writing, verify the update, replace the file atomically, and preserve its permissions. Only the previous backup is retained automatically.
 - Quit from the menu bar window. After switching, restart Codex and reopen the same conversation from its sidebar.
 
 ## Requirements
@@ -81,7 +81,7 @@ The app derives and writes `model_catalog_url`, but that key must already exist 
 
 - The app does not start a local or remote proxy, send configuration data to a third party, or make API requests.
 - Tokens are stored as plain text in `~/.codex-config-switcher/profiles.json`. The app sets the directory to mode `700` and the file to mode `600`. This is not Keychain encryption; software running as the current macOS user may still be able to read the file.
-- Before editing, the app creates a `config.toml.backup-TIMESTAMP` file beside the original. The backup is set to mode `600`.
+- Before editing, the app creates a `config.toml.backup-TIMESTAMP` file beside the original with mode `600`. Only the previous backup is retained automatically; older backups are removed.
 - The app checks the original file before writing, uses a temporary file and atomic replacement, and preserves the original file’s permissions.
 - Only the three active-provider fields listed above are changed; other settings and comments are preserved.
 - Never commit real Tokens, `profiles.json`, configuration backups, or personal build artifacts. `.gitignore` excludes `dist/` and Swift build directories.

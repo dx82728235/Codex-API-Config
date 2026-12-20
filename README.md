@@ -15,7 +15,7 @@
 - `model_catalog_url` 根据 `base_url` 自动生成：移除末尾的 `/` 后追加 `/models`。
 - 支持编辑 `config.toml` 路径，也可以用文件选择器选择配置文件。
 - 只改写当前 provider 的 `base_url`、`model_catalog_url` 和 `experimental_bearer_token`。
-- 切换前在配置文件旁创建备份；校验成功后以原子方式写回，并保留原文件权限。
+- 切换前在配置文件旁创建备份；校验成功后以原子方式写回，并保留原文件权限。自动只保留上一次备份。
 - 从菜单栏窗口退出应用。切换后可重开 Codex，再从侧边栏继续原聊天。
 
 ## 系统要求
@@ -81,7 +81,7 @@ experimental_bearer_token = "replace-with-your-token"
 
 - Codex API配置不启动本地或远端代理，不向第三方发送配置内容，也不发起 API 网络请求。
 - API Token 以明文 JSON 保存在 `~/.codex-config-switcher/profiles.json`；应用将目录权限设为 `700`、文件权限设为 `600`。这不是 Keychain 加密，拥有当前 macOS 用户权限的软件仍可能读取该文件。
-- 修改前会在 `config.toml` 同一目录创建 `config.toml.backup-时间戳` 备份，备份权限为 `600`。
+- 修改前会在 `config.toml` 同一目录创建 `config.toml.backup-时间戳` 备份，备份权限为 `600`；应用会自动删除更早的备份，只保留上一次备份。
 - 写入前会再次检查原文件内容；写回采用同目录临时文件和原子替换，并保留原文件权限。
 - 应用只编辑当前 provider 的上述三个字段；其他配置行和注释会保留。
 - 不要把包含真实 Token 的 `profiles.json`、配置备份或个人构建产物提交到公开仓库。仓库中的 `.gitignore` 已排除 `dist/` 和 Swift 构建目录。

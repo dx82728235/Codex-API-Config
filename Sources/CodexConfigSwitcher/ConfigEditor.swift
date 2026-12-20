@@ -11,6 +11,7 @@ enum SwitcherError: LocalizedError {
 
 struct ConfigEditor {
     let configURL: URL
+    private static let retainedBackupCount = 1
 
     init() throws {
         let env = ProcessInfo.processInfo.environment
@@ -53,7 +54,23 @@ struct ConfigEditor {
         let backup = configURL.deletingLastPathComponent().appendingPathComponent("config.toml.backup-\(Self.timestamp())")
         try Self.writeNewFile(before, to: backup, mode: 0o600)
         try Self.atomicReplace(output, at: configURL, expected: before, mode: mode)
+        Self.pruneBackups(in: configURL.deletingLastPathComponent())
         return backup
+    }
+
+    private static func pruneBackups(in directory: URL) {
+        guard let files = try? FileManager.default.contentsOfDirectory(
+            at: directory,
+            includingPropertiesForKeys: nil,
+            options: [.skipsHiddenFiles]
+        ) else { return }
+        let backups = files
+            .filter { $0.lastPathComponent.hasPrefix("config.toml.backup-") }
+            .filter { (try? permissions($0.path)) != nil }
+            .sorted { $0.lastPathComponent > $1.lastPathComponent }
+        for file in backups.dropFirst(retainedBackupCount) {
+            try? FileManager.default.removeItem(at: file)
+        }
     }
 
     private func readConfig() throws -> Data {
